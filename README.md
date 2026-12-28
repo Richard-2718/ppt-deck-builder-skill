@@ -1,178 +1,61 @@
-# ppt-deck-builder-skill
+# Academic PowerPoint deck builder
 
-A reusable AI-agent skill for generating polished academic PowerPoint decks, optimized for paper-reading reports, research group meetings, thesis defenses, CFD/COMSOL result presentations, and BIT-style academic layouts.
+Turn a research paper into a slide outline, figure references and separate speaker notes. The `ppt-deck-builder` skill also supports group meetings, thesis defenses, engineering presentations and CFD or COMSOL results.
 
-This repository provides:
+[Read the workflow](SKILL.md) · [Download the example deck](examples/paper-reading-v0.4-balanced-polished.pptx) · [Install the skill](#install-the-skill)
 
-* a structured slide-generation workflow in `SKILL.md`
-* a custom academic PPT template workflow
-* example preview images
-* example generated deck output
+| Cover | Method | Analysis |
+|:---:|:---:|:---:|
+| [![Cover of the example paper presentation](examples/example1.png)](examples/example1.png) | [![Method slide from the example presentation](examples/example2.png)](examples/example2.png) | [![Analysis slide from the example presentation](examples/example3.png)](examples/example3.png) |
 
-> Note: This is not an official Beijing Institute of Technology template package.
+The example shows how to introduce a paper, explain the method and use an original figure to support a finding. Select any slide to inspect it at full size.
 
----
+**Source paper**
 
-# What It Does
+刘明坤, 徐辰, 曾荆州, 等. 水下航行体尾流演化特征的数值模拟研究[J]. 舰船科学技术, 2024, 46(04): 27-34.
 
-* Builds academic PPT outlines, slide scripts, speaker notes, and full deck plans.
-* Supports paper-reading reports, research group meeting slides, thesis defense decks, CFD/COMSOL result presentations, and engineering project presentations.
-* Uses a template-first workflow when a PPT template is provided.
-* Supports BIT-style academic presentation layouts, including green/white styling, cover pages, contents pages, section dividers, figure-heavy result pages, and conclusion pages.
-* Prioritizes original paper figures for scientific evidence slides.
-* Separates formal slide content from speaker notes.
-* Checks Chinese text readability and common encoding failures such as `????`.
+## Plan a presentation
 
----
+1. **Define the talk.** Provide the source material, audience, slide count and any template you have permission to use. When a template is available, start with its layouts.
+2. **Choose evidence.** Identify the claim on each results slide, select the original figure that supports it and record its source. Reserve conceptual illustrations for explaining ideas.
+3. **Write for the audience.** Keep the titles, figures and key findings on the slide. Put the longer explanation in the speaker notes.
+4. **Review the deck.** Check title consistency, text size, whitespace, figure legibility and attribution. Look for missing Chinese characters and encoding errors such as `????`.
 
-# Example Output
+Choose a [presentation template](templates/) with layouts for a cover, contents, section dividers, figure-heavy results and conclusions. “BIT-style” describes a green and white design inspired by presentations at Beijing Institute of Technology. This is an independent project without institutional endorsement. The skill does not distribute official BIT templates, logos or seal source files. Supply your own authorized institutional materials.
 
-Example generated deck:
+## Install the skill
 
-* `examples/paper-reading-v0.4-balanced-polished.pptx`
-
-Example input paper:
-
-* `examples/liu2024-underwater-wake-paper.pdf`
-
-Preview slides:
-
-## Example Cover Slide
-
-![Example cover](examples/example1.png)
-
-## Example Methodology Slide
-
-![Example methodology](examples/example2.png)
-
-## Example Analysis Slide
-
-![Example analysis](examples/example3.png)
-
-The example deck is based on the following paper:
-
-> 刘明坤, 徐辰, 曾荆州, 等. 水下航行体尾流演化特征的数值模拟研究[J]. 舰船科学技术, 2024, 46(04): 27-34.
-
-The example is used only to demonstrate the slide-generation workflow, academic layout style, and figure-first presentation structure.
-
----
-
-# Repository Structure
-
-```text
-ppt-deck-builder-skill/
-├── README.md
-├── SKILL.md
-├── templates/
-│   └── README.md
-├── examples/
-│   ├── README.md
-│   ├── example1.png
-│   ├── example2.png
-│   ├── example3.png
-│   ├── paper-reading-v0.4-balanced-polished.pptx
-│   └── liu2024-underwater-wake-paper.pdf
-└── .gitignore
-```
-
----
-
-# Included Template
-
-This repository may include a custom academic PPT template created by the repository author.
-
-The included template is intended for AI-assisted academic presentation generation, paper-reading reports, research group meetings, and educational use.
-
-The template is not an official Beijing Institute of Technology template and does not claim institutional endorsement.
-
----
-
-# Important Scope Note
-
-“BIT-style” means a presentation layout direction inspired by Beijing Institute of Technology-style academic presentations.
-
-This skill does not redistribute official Beijing Institute of Technology templates, official school logos, seal source files, or other restricted visual assets.
-
-Users should provide their own authorized templates, papers, figures, and source materials when generating institution-specific decks.
-
----
-
-# Recommended Install for Codex
-
-Copy this repository folder into your Codex skills directory:
+From the repository root, run the following in PowerShell to install the Markdown workflow for Codex. The command copies the skill file only.
 
 ```powershell
 $target = "$env:USERPROFILE\.codex\skills\ppt-deck-builder"
 New-Item -ItemType Directory -Force -Path $target
-Copy-Item -Recurse -Force .\SKILL.md $target
+Copy-Item -Force .\SKILL.md $target
 ```
 
-Then restart Codex or refresh skills so the `ppt-deck-builder` skill can be discovered.
+Restart Codex or refresh skills so it can discover `ppt-deck-builder`. Supply your template and source material with the assignment.
 
----
+### Use another agent
 
-# Use with Claude Code / Cursor / Other Agents
-
-This skill is not limited to Codex.
-
-It is essentially a Markdown-based workflow / SOP / prompt instruction file. Most AI coding agents that can read repository files can use it as a reference.
-
-For example:
+Claude Code, Cursor and other agents that can read Markdown can follow [SKILL.md](SKILL.md) directly. The available outputs depend on the agent’s PDF analysis, file handling and PowerPoint capabilities.
 
 ```text
 Read SKILL.md and follow the ppt-deck-builder workflow.
-Use the PPT template workflow in templates/.
-Generate an academic paper-reading presentation from the provided paper.
-Prioritize original paper figures and keep the layout clean.
+Use the authorized template I supplied. Build a presentation from the paper,
+track the source of each figure and keep the speaker notes separate.
 ```
 
-Compatible in principle with:
+## Example prompts
 
-* Codex
-* Claude Code
-* Cursor
-* other Markdown-driven AI coding agents
+| Task | Prompt |
+|---|---|
+| Outline | Use ppt-deck-builder to outline a paper presentation from the current PDF. |
+| Group meeting | Create a BIT-style group meeting deck. Use the paper’s original figures for evidence and limit generated illustrations to concepts. |
+| Full report | Use my template to create a 15-slide paper presentation with separate speaker notes. |
+| Review | Check title consistency, text size, whitespace, figure readability, source tracking and Chinese text rendering. |
 
-Actual output quality depends on the agent’s file-reading, PowerPoint-generation, and document-analysis capabilities.
+## Sharing and reuse
 
----
+Keep private papers, thesis drafts, unpublished results, official university templates, logo source files, credentials, `.env` files and local caches out of public commits. Share a paper, extracted figure, deck or preview only when you have permission to redistribute the material it contains.
 
-# Example Prompts
-
-```text
-Use ppt-deck-builder to create a paper-reading PPT outline from the current PDF.
-```
-
-```text
-Use ppt-deck-builder to generate a BIT-style academic group meeting deck. Use original paper figures for evidence slides and keep AI images only for conceptual visuals.
-```
-
-```text
-Use ppt-deck-builder to review this deck for title consistency, body text size, excessive whitespace, figure readability, source tracking, and Chinese garbling.
-```
-
-```text
-Use ppt-deck-builder with the template workflow to generate a 15-page paper-reading report PPT from this paper.
-```
-
----
-
-# Public Repository Hygiene
-
-Do not commit:
-
-* private papers, thesis drafts, or unpublished research material
-* unauthorized copyrighted PDFs
-* official university templates or logo source files
-* extracted paper figures unless redistribution is authorized
-* `.env` files, API keys, tokens, or local cache files
-
-Generated `.pptx` and preview images may be included only when you have the right to share the source materials used inside them.
-
----
-
-# License
-
-Please check the repository license before reuse.
-
-If no license is provided, all rights are reserved by default.
+Check the applicable license before reuse. In the absence of a license, all rights are reserved by default.
